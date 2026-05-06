@@ -1,0 +1,20 @@
+{
+  "name": "@voltnexis/voltpalette",
+  "version": "1.0.0",
+  "description": "The Universal Code Color Standard. Language-agnostic, accessible, and opinionated syntax highlighting.",
+  "main": "dist/codepalette.js",
+  "style": "dist/codepalette.css",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "syntax-highlighting",
+    "code",
+    "prismjs",
+    "highlightjs",
+    "theme",
+    "voltnexis"
+  ],
+  "author": "VoltNexis",
+  "license": "MIT"
+}

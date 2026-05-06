@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltPalette | The Universal Code Color Standard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js (The Parser) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" id="original-theme">
+    
+    <!-- VoltPalette (The Standard Layer) -->
+    <link rel="stylesheet" href="dist/palette.css">
+
+    <style>
+        :root {
+            --primary: #6f42c1;
+            --primary-glow: rgba(111, 66, 193, 0.3);
+            --bg: #0d1117;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: var(--primary-glow);
+            filter: blur(100px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a5d6ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #8b949e;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .card-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #30363d;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #8b949e;
+        }
+
+        .comparison-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: #8250df;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 6rem;
+        }
+
+        .feature {
+            text-align: left;
+        }
+
+        .feature h3 {
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .feature p {
+            color: #8b949e;
+            font-size: 0.95rem;
+        }
+
+        .code-container {
+            position: relative;
+            text-align: left; /* Ensure code is NOT centered */
+        }
+
+        /* Override the original theme if VoltPalette is active */
+        body.palette-active #original-theme {
+            display: none;
+        }
+        
+        body:not(.palette-active) .codepalette {
+            /* If palette is NOT active, we show original Prism styles */
+        }
+
+        footer {
+            margin-top: 8rem;
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 1px solid #30363d;
+            color: #484f58;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            border: 1px solid var(--primary);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-box h2 {
+            margin-bottom: 1rem;
+        }
+
+        code.inline {
+            background: #30363d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body class="palette-active">
+    <div class="container">
+        <header>
+            <div class="hero-glow"></div>
+            <span class="badge">Experimental</span>
+            <h1>VoltPalette</h1>
+            <p class="subtitle">There is one correct readable code color system. Stop choosing themes. Start using the standard.</p>
+        </header>
+
+        <div class="grid">
+            <div class="code-container">
+                <div class="comparison-label"><span>JavaScript</span></div>
+                <pre class="language-javascript"><code>function initApp() {
+  const config = { version: "1.0.4", debug: true };
+  console.log(`System ${config.version} active.`);
+  return config.debug ? "VERBOSE" : "SILENT";
+}</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Rust</span></div>
+                <pre class="language-rust"><code>fn main() {
+    let name = "VoltPalette";
+    println!("Hello, {}!", name);
+    let mut count = 0;
+    while count < 5 {
+        count += 1;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>Go</span></div>
+                <pre class="language-go"><code>package main
+import "fmt"
+
+func main() {
+    status := "running"
+    fmt.Printf("Engine is %s\n", status)
+}</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>PHP</span></div>
+                <pre class="language-php"><code>&lt;?php
+class Core {
+    public function boot($id) {
+        $msg = "System Booted: " . $id;
+        return $msg;
+    }
+}
+?&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>HTML / XML</span></div>
+                <pre class="language-markup"><code>&lt;section class="hero"&gt;
+  &lt;h1&gt;Standardize Your Code&lt;/h1&gt;
+  &lt;p&gt;Built with VoltPalette.&lt;/p&gt;
+  &lt;button onclick="boot()"&gt;Get Started&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Java</span></div>
+                <pre class="language-java"><code>public class VoltCore {
+    public static void main(String[] args) {
+        System.out.println("Engine Active");
+        for(int i=0; i<10; i++) {
+            process(i);
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>JSON (Data)</span></div>
+                <pre class="language-json"><code>{
+  "project": "VoltPalette",
+  "version": "1.0.0",
+  "active": true,
+  "features": ["VS Code", "Accessible"]
+}</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Bash / Shell</span></div>
+                <pre class="language-bash"><code># Install the standard
+npm install @voltnexis/codepalette
+
+# Run the build
+./build.sh --prod --verbose</code></pre>
+            </div>
+        </div>
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>TypeScript</span></div>
+                <pre class="language-typescript"><code>interface Config {
+  id: string;
+  enabled: boolean;
+}
+
+const setup = (cfg: Config): void => {
+  console.log(cfg.id);
+};</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>C#</span></div>
+                <pre class="language-csharp"><code>using System;
+
+namespace Volt {
+    class Program {
+        static void Main() {
+            Console.WriteLine("C# Active");
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>Ruby</span></div>
+                <pre class="language-ruby"><code>def greet(name)
+  puts "Hello, #{name}!"
+end
+
+greet("VoltPalette")
+[1, 2, 3].each { |n| puts n }</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>SQL</span></div>
+                <pre class="language-sql"><code>SELECT name, version 
+FROM products 
+WHERE status = 'active' 
+ORDER BY created_at DESC;</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container" style="grid-column: 1 / -1;">
+                <div class="comparison-label"><span>Markdown</span></div>
+                <pre class="language-markdown"><code># VoltPalette
+The **Universal** Code Standard.
+- Feature A
+- Feature B
+> "One correct system."</code></pre>
+            </div>
+        </div>
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>Swift (iOS)</span></div>
+                <pre class="language-swift"><code>import SwiftUI
+
+struct VoltView: View {
+    var body: some View {
+        Text("Swift Active")
+            .padding()
+            .background(Color.blue)
+    }
+}</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Kotlin (Android)</span></div>
+                <pre class="language-kotlin"><code>fun main() {
+    val name = "VoltPalette"
+    println("Hello, $name!")
+    val list = listOf(1, 2, 3)
+    list.forEach { println(it) }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>YAML (Config)</span></div>
+                <pre class="language-yaml"><code>version: '3.8'
+services:
+  voltpalette:
+    image: voltnexis/codepalette:latest
+    ports:
+      - "8080:80"
+    environment:
+      NODE_ENV: production</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Dockerfile</span></div>
+                <pre class="language-docker"><code>FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 8080
+CMD ["npm", "start"]</code></pre>
+            </div>
+        </div>
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container">
+                <div class="comparison-label"><span>C Language</span></div>
+                <pre class="language-c"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("VoltPalette Core Initialized\n");
+    return 0;
+}</code></pre>
+            </div>
+            <div class="code-container">
+                <div class="comparison-label"><span>Scala</span></div>
+                <pre class="language-scala"><code>object VoltMain extends App {
+  println("Scala System Booting...")
+  val data = List(1, 2, 3)
+  data.foreach(println)
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="code-container" style="grid-column: 1 / -1;">
+                <div class="comparison-label"><span>Perl</span></div>
+                <pre class="language-perl"><code>#!/usr/bin/perl
+use strict;
+use warnings;
+
+print "VoltPalette running on Perl\n";
+my @arr = (1..5);
+foreach my $n (@arr) {
+    print "Node $n active\n";
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="toggle-container">
+            <button id="toggle-palette">Toggle VoltPalette OFF</button>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #8b949e;">Observe how VoltPalette overrides the messy defaults with consistent, accessible tones.</p>
+        </div>
+
+        <div class="feature-list">
+            <div class="feature">
+                <h3>Universal Standard</h3>
+                <p>One color system across all languages. No more mental context-switching when moving between JS, Python, and C++.</p>
+            </div>
+            <div class="feature">
+                <h3>VS Code Standard</h3>
+                <p>Identical to the world's most popular editor. Transition seamlessly between your local environment and the web without visual jarring.</p>
+            </div>
+            <div class="feature">
+                <h3>Dynamic Switching</h3>
+                <p>Full support for Light and Dark modes. Automatically syncs with system settings to provide the most comfortable reading experience.</p>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h2>Ready to standardize?</h2>
+            <p style="margin-bottom: 2rem; color: #8b949e;">Join the movement to stop theme fragmentation.</p>
+            <div style="background: #000; padding: 1rem; border-radius: 8px; text-align: left; margin-bottom: 1rem;">
+                <code style="color: #a5d6ff;">&lt;link href="https://cdn.jsdelivr.net/npm/@voltnexis/codepalette/dist/codepalette.css" rel="stylesheet"&gt;</code>
+            </div>
+            <button>Get Started on GitHub</button>
+        </div>
+
+        <footer>
+            &copy; 2026 VoltNexis Ecosystem. All rights reserved.
+        </footer>
+    </div>
+
+    <!-- Prism.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ruby.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-swift.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-kotlin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scala.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-perl.min.js"></script>
+    
+    <!-- VoltPalette Script -->
+    <script src="dist/apply.js"></script>
+
+    <script>
+        const btn = document.getElementById('toggle-palette');
+        const body = document.body;
+
+        btn.addEventListener('click', () => {
+            body.classList.toggle('palette-active');
+            const isActive = body.classList.contains('palette-active');
+            btn.innerText = isActive ? 'Toggle VoltPalette OFF' : 'Toggle VoltPalette ON';
+            
+            // Re-apply classes if needed
+            if (isActive) {
+                window.VoltPalette.applyToBlocks();
+            }
+        });
+    </script>
+</body>
+</html>

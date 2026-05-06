@@ -1,0 +1,9 @@
+/* Light Theme Bundle Wrapper */
+@import 'colors.css';
+@import 'tokens.css';
+
+body.light pre,
+body.light code {
+    background: #ffffff;
+    color: #3b3b3b;
+}

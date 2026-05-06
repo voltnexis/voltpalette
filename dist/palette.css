@@ -1,0 +1,82 @@
+/* 
+ * VoltPalette v1.0.0
+ * The Universal Code Color Standard
+ * (c) 2026 VoltNexis
+ */
+
+:root {
+    /* Base Colors - VS Code Light Modern */
+    --v-bg: #ffffff;
+    --v-text: #3b3b3b;
+    --v-keyword: #0000ff;
+    --v-control: #af00db;
+    --v-string: #a31515;
+    --v-function: #795e26;
+    --v-variable: #001080;
+    --v-comment: #008000;
+    --v-number: #098658;
+    --v-operator: #3b3b3b;
+    --v-type: #267f99;
+    --v-selection: #add6ff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --v-bg: #1e1e1e;
+        --v-text: #d4d4d4;
+        --v-keyword: #569cd6;
+        --v-control: #c586c0;
+        --v-string: #ce9178;
+        --v-function: #dcdcaa;
+        --v-variable: #9cdcfe;
+        --v-comment: #6a9955;
+        --v-number: #b5cea8;
+        --v-operator: #d4d4d4;
+        --v-type: #4ec9b0;
+        --v-selection: #264f78;
+    }
+}
+
+.dark {
+    --v-bg: #1e1e1e;
+    --v-text: #d4d4d4;
+    --v-keyword: #569cd6;
+    --v-control: #c586c0;
+    --v-string: #ce9178;
+    --v-function: #dcdcaa;
+    --v-variable: #9cdcfe;
+    --v-comment: #6a9955;
+    --v-number: #b5cea8;
+    --v-operator: #d4d4d4;
+    --v-type: #4ec9b0;
+    --v-selection: #264f78;
+}
+
+/* Container Styles */
+pre[class*="language-"], 
+code[class*="language-"] {
+    background: var(--v-bg) !important;
+    color: var(--v-text) !important;
+    font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    border-radius: 4px;
+    padding: 1.25rem;
+    overflow: auto;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Token Mapping */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--v-comment) !important; font-style: italic; }
+.token.punctuation { color: var(--v-text) !important; }
+.token.property, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted { color: var(--v-number) !important; }
+.token.selector, .token.string, .token.char, .token.inserted { color: var(--v-string) !important; }
+.token.operator, .token.entity, .token.url { color: var(--v-operator) !important; }
+.token.atrule, .token.attr-value, .token.keyword, .token.builtin, .token.tag { color: var(--v-keyword) !important; }
+.token.keyword.control-flow, .token.keyword.return, .token.keyword.import, .token.keyword.for, .token.keyword.if, .token.keyword.switch { color: var(--v-control) !important; }
+.token.function { color: var(--v-function) !important; }
+.token.class-name, .token.maybe-class-name, .token.type { color: var(--v-type) !important; }
+.token.regex, .token.important, .token.variable, .token.attr-name { color: var(--v-variable) !important; }
+.token.important, .token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }

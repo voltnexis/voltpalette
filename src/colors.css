@@ -1,0 +1,54 @@
+/* 
+ * VoltPalette Colors
+ * VS Code Dark+ inspired color system
+ */
+
+:root {
+    /* Light Theme (Inspired by VS Code Light Modern) */
+    --v-bg: #ffffff;
+    --v-text: #3b3b3b;
+    --v-keyword: #0000ff;
+    --v-control: #af00db;
+    --v-string: #a31515;
+    --v-function: #795e26;
+    --v-variable: #001080;
+    --v-comment: #008000;
+    --v-number: #098658;
+    --v-operator: #3b3b3b;
+    --v-type: #267f99;
+    --v-selection: #add6ff;
+}
+
+.dark {
+    /* Dark Theme (VS Code Dark+ Optimized) */
+    --v-bg: #1e1e1e;
+    --v-text: #d4d4d4;
+    --v-keyword: #569cd6;
+    --v-control: #c586c0;
+    --v-string: #ce9178;
+    --v-function: #dcdcaa;
+    --v-variable: #9cdcfe;
+    --v-comment: #6a9955;
+    --v-number: #b5cea8;
+    --v-operator: #d4d4d4;
+    --v-type: #4ec9b0;
+    --v-selection: #264f78;
+}
+
+/* System-level auto switch */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --v-bg: #1e1e1e;
+        --v-text: #d4d4d4;
+        --v-keyword: #569cd6;
+        --v-control: #c586c0;
+        --v-string: #ce9178;
+        --v-function: #dcdcaa;
+        --v-variable: #9cdcfe;
+        --v-comment: #6a9955;
+        --v-number: #b5cea8;
+        --v-operator: #d4d4d4;
+        --v-type: #4ec9b0;
+        --v-selection: #264f78;
+    }
+}

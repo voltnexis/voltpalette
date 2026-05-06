@@ -1,0 +1,9 @@
+/* Dark Theme Bundle Wrapper */
+@import 'colors.css';
+@import 'tokens.css';
+
+body.dark pre,
+body.dark code {
+    background: #1e1e1e;
+    color: #d4d4d4;
+}
